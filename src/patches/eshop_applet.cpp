@@ -112,7 +112,7 @@ DECL_FUNCTION(FSStatus, FSCloseFile_eShop, FSClient *client, FSCmdBlock *block, 
     return real_FSCloseFile_eShop(client, block, handle, errorMask);
 }
 
-void patchEshop() {
+//void patchEshop() {
     eshop_patches.reserve(3);
 
     auto add_patch = [](function_replacement_data_t repl, const char *name) {
@@ -128,7 +128,7 @@ void patchEshop() {
     add_patch(REPLACE_FUNCTION_FOR_PROCESS(FSCloseFile_eShop, LIBRARY_COREINIT, FSCloseFile, FP_TARGET_PROCESS_ESHOP), "FSCloseFile_eShop");
 }
 
-void unpatchEshop() {
+//void unpatchEshop() {
     for (auto handle: eshop_patches) {
         FunctionPatcher_RemoveFunctionPatch(handle);
     }
